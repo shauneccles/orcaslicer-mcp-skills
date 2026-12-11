@@ -225,6 +225,9 @@ verified on the current build, **[hand]** verified by hand only; `→` means the
   `{"row":"Cube>Generic-Cylinder"}`, `{"plate_icon":"lock","plate":0}`, `{"tab":"General"}`,
   `{"web":"Next"}`, `{"class":…,"index":N}`, with `"within":"<dialog title>"` for a control in a
   dialog. widget_list's description gives the full grammar.
+- An icon with no label but a tooltip is a `control` named by its tooltip's first line, and
+  `widget_click` presses it: the Device tab's camera header lists "Switch Camera View" and "Camera
+  Setting", and its status icons by what their tooltips say ("Storage", "No Storage", ...).
 - `window_list` lists the open windows, modal or not, with refs: a window's ref is the `target` of
   `window_screenshot` (that window alone), `widget_list` (only its widgets) and `window_set`, and its
   title the `within` of locators.
