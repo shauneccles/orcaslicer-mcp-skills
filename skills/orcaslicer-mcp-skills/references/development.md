@@ -202,14 +202,15 @@ with the catalog (`docs/HLSD/mcp-server.md`, "Making a feature reachable" and "T
   driver, and the compositor is a window manager, so focus, stacking and popup lists behave as on a
   desktop, and the D-Bus services the app starts, such as the desktop portals, stay out of your
   session. It takes KWin (`kwin_wayland --virtual`),
-  else mutter; `--headless kwin|mutter` names one. Its output goes to `<datadir>/mcp-display.log`.
-- GNOME, `mutter --headless` (test required): not yet run on a GNOME machine. Before relying on it,
-  check that the window shows and takes input, that `main` screenshots are exact, and that the app's
-  log (`got opengl version …`) names the GPU's driver, not `llvmpipe`; report what you find.
+  else GNOME Shell (`gnome-shell --headless`); `--headless kwin|gnome-shell` names one. Its output goes
+  to `<datadir>/mcp-display.log`.
+- Under GNOME Shell, windows stay below its top bar, and a minimized window comes back only when the app
+  activates it, so `window_set` restores one there as on Wayland, which also raises it.
 - `--xvfb` is for a machine without a desktop (CI, a server). It is X11 too, but draws OpenGL in
-  software (`llvmpipe`) and runs no window manager, so it is slower and further from what people see:
-  a popup list (a combo box's drop-down, the Print button's menu) closes as soon as it opens, so
-  `widget_list` finds no rows in it and `tests/rows.json` fails.
+  software (`llvmpipe`), so it is slower and further from what people see. It runs Openbox as its
+  window manager when Openbox is installed; without one a popup list (a combo box's drop-down, the
+  Print button's menu) closes as soon as it opens, so `widget_list` finds no rows in it and
+  `tests/rows.json` fails, and `launch` says so.
 - On X11 (`--headless`, `--xvfb`) `main` and `dialog` screenshots are exact while the window fits on
   the screen (default 1600×1000; `--width`/`--height`, or `window_set {"size":[1400,900]}`).
 - Under Wayland without either, `app_state.display_backend` is `wayland`: `main` and `dialog`
