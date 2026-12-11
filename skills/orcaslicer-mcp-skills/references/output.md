@@ -42,6 +42,11 @@
   layer, file, temperatures; `{"connected":false}` with none). `print_pause {}`, `print_resume {}`,
   `print_stop {}` (no question: it ends the print) are refused where the state does not allow them; the new state
   shows in `printer_status` once the printer reports. [ref]
+- The Device tab's custom camera source (a URL shown in place of a Bambu printer's own stream):
+  `printer_camera_get {}` reads `custom_source` (credentials in it read REDACTED), `enabled` and `supported`
+  (only a Bambu Lab printer offers it); `printer_camera_set {"custom_source":"http://…","enabled":true}` sets
+  it as the camera popup's Enable button does, and `{"enabled":false}` goes back to the printer's stream and
+  keeps the URL. The popup's resolution, recording and Go Live switches are printer commands no tool sends. [hand]
 - Upload to OctoPrint/Moonraker/PrusaLink: `settings_set {"type":"printer","values":
   {"host_type":"moonraker","print_host":"http://127.0.0.1:7125"}}` (`"printhost_apikey"` for
   OctoPrint; `"bbl_use_printhost":true` on a Bambu printer) → `printer_test_host {}` (`ok`, and the host's

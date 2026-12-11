@@ -201,7 +201,7 @@ verified on the current build, **[hand]** verified by hand only; `→` means the
 | Task | File |
 |---|---|
 | Open, import, scale, size, rotate, mirror, copies, arrange, fill, plates, order, assemble | `references/scene.md` |
-| Slice numbers, preview data, export, save, plate settings, print or upload to a printer, the printer's status, pause, resume, stop, video recordings | `references/output.md` |
+| Slice numbers, preview data, export, save, plate settings, print or upload to a printer, the printer's status, pause, resume, stop, the Device tab's custom camera source, video recordings | `references/output.md` |
 | Setting keys; presets: select (hidden ones too), compare, save, rename, delete, import, export; nozzle, plate type, host, preferences | `references/settings.md` |
 | Supports, blockers and enforcers, brim and ears, raft, elephant-foot compensation | `references/supports.md` |
 | Parts, negative parts, modifiers, height ranges, per-object and per-part settings, change type, rename | `references/modifiers.md` |
